@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c6649"><meta name="description" content="Translate everyday Hindi, Gujarati and Punjabi, save vocabulary and practice it.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png">
+<title>Bolio — Everyday language</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><a class="brand" href="#translate" aria-label="Bolio home"><img src="./icon-192.png" alt=""><span>Bolio<span class="brand-sub">Everyday language</span></span></a><div class="head-right"><span id="network" class="status"><i></i> Offline-ready</span><button id="theme" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button><button id="install" class="secondary" hidden>Install</button></div></header>
+<main>
+<nav class="tabs" aria-label="Main navigation"><button data-tab="translate" class="active">Translate</button><button data-tab="bank">Word bank <span id="bankCount">0</span></button><button data-tab="review">Practice</button></nav>
+<section id="translate" class="page">
+<div class="hero"><div><h1>Say it like a local.</h1><p>Hindi, Gujarati and Punjabi — from everyday words to informal expressions.</p></div><span class="script-art" aria-hidden="true">बोल · બોલ · ਬੋਲ</span></div>
+<div class="translator">
+<div class="language-row"><label>From <select id="source"><option value="auto">Detect language</option><option value="hi" selected>Hindi · हिंदी</option><option value="gu">Gujarati · ગુજરાતી</option><option value="pa">Punjabi · ਪੰਜਾਬੀ</option><option value="en">English</option></select></label><button id="swap" class="icon-btn swap" aria-label="Swap languages">⇄</button><label>To <select id="target"><option value="en" selected>English</option><option value="hi">Hindi · हिंदी</option><option value="gu">Gujarati · ગુજરાતી</option><option value="pa">Punjabi · ਪੰਜਾਬੀ</option></select></label></div>
+<div class="panes"><div class="pane"><div class="pane-label">Original <button class="text-btn" id="clear">Clear</button></div><textarea id="input" placeholder="Type slang, a word or phrase… (e.g. kya scene hai)" maxlength="500" spellcheck="false"></textarea><div class="pane-footer"><span id="charCount">0 characters</span><button class="text-btn" id="speakInput">🔊 Listen</button></div></div>
+<div class="pane output"><div class="pane-label" id="outputLabel">Translation <span id="resultType"></span></div><div id="translation" class="result placeholder" aria-live="polite">Your translation will appear here.</div><div id="detail"></div><div class="pane-footer"><button id="copyResult" class="text-btn" disabled>Copy</button><button id="speakResult" class="text-btn" disabled>🔊 Listen</button></div></div></div>
+<div class="actions"><button id="translateBtn" class="primary">Translate <span>→</span></button><button id="saveBtn" class="secondary" disabled>＋ Save to word bank</button></div>
+<div class="options"><label class="switch-label"><input type="checkbox" id="online"> Use online translation (MyMemory)</label><span>Optional · text sent to third-party service</span></div><p id="message" class="message" role="status"></p>
+</div>
+<div class="section-title"><h2>Try a phrase</h2><span>Offline slang &amp; expressions</span></div><div class="chips" id="examples"></div>
+</section>
+<section id="bank" class="page" hidden>
+<div class="hero"><div><h1>Your word bank</h1><p>Build a personal deck of words you actually encounter.</p></div><button id="addManual" class="primary">＋ Add word</button></div>
+<div class="bank-tools"><input type="search" id="search" placeholder="Search words, meanings, notes…"><select id="filter"><option value="all">All languages</option><option value="hi">Hindi</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option><option value="en">English</option></select></div>
+<div class="export-bar"><div><strong>Export vocabulary</strong><p>Current filtered words · UTF-8, term + definition</p></div><div class="export-actions"><button id="anki" class="secondary">Anki .txt</button><button id="quizlet" class="secondary">Copy for Quizlet</button><button id="backup" class="secondary">Backup JSON</button><label class="secondary import-label">Restore JSON<input type="file" id="restore" accept=".json,application/json" hidden></label></div></div>
+<p class="hint">Anki: import the downloaded file as tab-separated text. Quizlet: paste into the import box using tabs between term and definition and new lines between cards.</p>
+<div id="bankList" class="bank-list"></div>
+</section>
+<section id="review" class="page" hidden>
+<div class="hero"><div><h1>Practice your words.</h1><p>Recall the meaning first, then flip the card.</p></div><button id="shuffle" class="secondary">↻ Shuffle</button></div>
+<div class="review-tools"><label>Language <select id="reviewFilter"><option value="all">All saved words</option><option value="hi">Hindi</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option><option value="en">English</option></select></label><span id="reviewProgress"></span></div>
+<button id="card" class="flashcard" aria-label="Flip flashcard"><span id="cardLang"></span><strong id="cardText"></strong><span id="cardHint">Tap to reveal meaning</span></button>
+<div id="reviewActions" class="review-actions"><button id="prev" class="secondary">← Previous</button><button id="flip" class="primary">Flip card</button><button id="next" class="secondary">Next →</button></div>
+<p id="reviewEmpty" class="empty" hidden>Save a word in Translate or add one in your word bank first.</p>
+</section>
+<footer>Slang depends on context and region. Double-check unfamiliar translations. <a href="https://mymemory.translated.net/" target="_blank" rel="noopener">Online translation provider</a>.</footer>
+</main>
+<dialog id="editDialog"><form id="editForm"><div class="dialog-title"><h2 id="editTitle">Save vocabulary</h2><button type="button" id="cancel" class="icon-btn" aria-label="Close">×</button></div><div class="dialog-language"><label>Source language<select id="editSource"><option value="hi">Hindi</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option><option value="en">English</option></select></label><label>Meaning language<select id="editTarget"><option value="en">English</option><option value="hi">Hindi</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option></select></label></div><label>Word or phrase<textarea id="editWord" required maxlength="500" rows="2"></textarea></label><label>Meaning<textarea id="editMeaning" required maxlength="1000" rows="3"></textarea></label><label>Roman spelling, context or notes (optional)<textarea id="editNotes" maxlength="1500" rows="3"></textarea></label><button type="submit" class="primary">Save word</button></form></dialog>
+<div id="toast" role="status"></div>
+<script src="./dictionary.js"></script><script src="./app.js"></script>
+</body></html>
